@@ -26,7 +26,7 @@ Say we're implementing `imgproc` module bindings for Torch. So let's see what we
 
 It looks like there's `cv::GaussianBlur` function:
 
-```
+```c++
 CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
                                double sigmaX, double sigmaY = 0,
                                int borderType = BORDER_DEFAULT);
@@ -36,24 +36,47 @@ As can be seen from the signature and the docs, this filter is intended for usin
 
 
 * output to an empty cv::Mat:
-
-```
+```c++
 cv::Mat image = imread('img.png');
 cv::Mat blurred;
 cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
 ```
 
 * output to a cv::Mat of the same size and type as src:
-
-```
+```c++
 cv::Mat image = imread('img.png');
 cv::Mat blurred = image.clone() * 0;
 cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
 ```
 
-* filtering in-place:
-
-```
+* filter in-place:
+```c++
 cv::Mat image = imread('img.png');
 cv::GaussianBlur(image, image, cv::Size(3, 3), 1.0, 1.0);
 ```
+
+Let's make these use cases possible for our Torch users!
+We start off by defining a Lua function in `./cv/imgproc.lua`:
+
+```lua
+function cv.GaussianBlur(t)
+    local src =        assert(t.src)
+    local dst =        t.dst
+    local ksize =      cv.Size(assert(t.ksize))
+    local sigmaX =     assert(t.sigmaX)
+    local sigmaY =     t.sigmaY or 0
+    local borderType = t.borderType or cv.BORDER_DEFAULT
+
+    assert(cv.tensorType(src) ~= cv.CV_8S and
+           cv.tensorType(src) ~= cv.CV_32S)
+    if dst then
+        assert(dst:type() == src:type() and src:isSameSizeAs(dst))
+    end
+
+    return cv.unwrap_tensors(
+        C.GaussianBlur(
+            cv.wrap_tensors(src), cv.wrap_tensors(dst), ksize, sigmaX, sigmaY, borderType))
+end
+```
+
+`cv.GaussianBlur` accepts 
