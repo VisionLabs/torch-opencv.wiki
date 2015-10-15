@@ -131,17 +131,20 @@ Here, we exploit the intelligence of this `ffi.new` function: if you want to mak
 * `{150, 280}`
 * `{width=150, height=280}`
 
-Cool. Now we can directly convert 
+Cool. Now we can directly convert `t.ksize` to `struct SizeWrapper`:
 
 ```lua
 function cv.GaussianBlur(t)
     local src =        assert(t.src)
     local dst =        t.dst
-    local ksize =      assert(t.ksize) -- how to convert this?
+    local ksize =      cv.Size(assert(t.ksize))
     local sigmaX =     assert(t.sigmaX)
     local sigmaY =     t.sigmaY or 0
     local borderType = t.borderType or cv.BORDER_DEFAULT
 
-    -- to be continued
+    -- a call to C function that invokes cv::GaussianBlur goes here
 end
 ```
+
+Now let's turn to our C function that will be called through FFI. The signature has to be as follows:
+
