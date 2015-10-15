@@ -14,7 +14,7 @@ Also, there is some common code:
 
 Once implemented, a `<module-name>` module can be used by calling
 
-```
+```Lua
 require 'cv.<module-name>'
 ```
 
@@ -24,12 +24,12 @@ This will run `./cv/<module-name>.lua`. Every such file also requires `./cv.lua`
 
 Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by looking into `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
 
-It looks like there is cv::GaussianBlur function:
+It looks like there's `cv::GaussianBlur` function:
 
 ```
-CV_EXPORTS_W void GaussianBlur( InputArray src, OutputArray dst, Size ksize,
-                                double sigmaX, double sigmaY = 0,
-                                int borderType = BORDER_DEFAULT );
+CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
+                               double sigmaX, double sigmaY = 0,
+                               int borderType = BORDER_DEFAULT);
 ```
 
 As can be seen from the signature and the docs, this filter is intended for using it in 3 ways:
