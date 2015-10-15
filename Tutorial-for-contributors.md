@@ -18,4 +18,4 @@ Once implemented, a `<module-name>` module can be used by calling
 require 'cv.<module-name>'
 ```
 
-This will run `./cv/<module-name>.lua`. Every such file also requires `./cv.lua` and `./cv/constants.lua` for us.
+This will run `./cv/<module-name>.lua`. Every such file also runs `./cv.lua` and `./cv/constants.lua` for us.
