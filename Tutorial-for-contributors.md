@@ -89,10 +89,21 @@ So let's convert `t`'s fields to local variables representing arguments, with re
 function cv.GaussianBlur(t)
     local src =        assert(t.src)
     local dst =        t.dst
-    local ksize =      cv.Size(assert(t.ksize))
+    local ksize =      assert(t.ksize) -- how to convert this?
     local sigmaX =     assert(t.sigmaX)
     local sigmaY =     t.sigmaY or 0
     local borderType = t.borderType or cv.BORDER_DEFAULT
+
+    -- to be continued
 end
 ```
 
+Some things to note here:
+
+* `src` and `dst` are assumed to be `torch.Tensor`s
+* `dst` is **optional** because of the first use case
+* Almost all (more than 1000) OpenCV constants and enums like `cv.BORDER_DEFAULT` are defined in `./cv/constants.lua`
+
+And another thing: how to cope with that argument of type `cv::Size`? A great deal of OpenCV functions require argument(s) of some OpenCV class type, like `cv::Size`, `cv::Point`, `cv::TermCriteria`, `cv::RotatedRect` etc. We have to somehow create their instances in Lua, that's why for each such `class cv::<class-name>` we create a C wrapper `struct <class-name>Wrapper` in common code (`cv.lua` and `Common.hpp/cpp`). So let's wrap our `cv::Size`:
+
+**`dfge`**
