@@ -106,4 +106,42 @@ Some things to note here:
 
 And another thing: how to cope with that argument of type `cv::Size`? A great deal of OpenCV functions require argument(s) of some OpenCV class type, like `cv::Size`, `cv::Point`, `cv::TermCriteria`, `cv::RotatedRect` etc. We have to somehow create their instances in Lua, that's why for each such `class cv::<class-name>` we create a C wrapper `struct <class-name>Wrapper` in common code (`cv.lua` and `Common.hpp/cpp`). So let's wrap our `cv::Size`:
 
-**`dfge`**
+**`./include/Common.hpp`**
+
+```c++
+struct SizeWrapper {
+    int width, height;
+
+    // an operator for implicit automatic conversion to cv::Size
+    inline operator cv::Size() { return cv::Size(width, height); }
+};
+```
+
+**`./cv.lua`**
+
+```lua
+function cv.Size(data)
+    return ffi.new('struct SizeWrapper', data)
+end
+```
+
+Here, we exploit the intelligence of this `ffi.new` function: if you want to make a `struct SizeWrapper` from `cv::Size(150, 280)`, you may pass either of the following to `cv.Size`:
+
+* `150, 280`
+* `{150, 280}`
+* `{width=150, height=280}`
+
+Cool. Now we can directly convert 
+
+```lua
+function cv.GaussianBlur(t)
+    local src =        assert(t.src)
+    local dst =        t.dst
+    local ksize =      assert(t.ksize) -- how to convert this?
+    local sigmaX =     assert(t.sigmaX)
+    local sigmaY =     t.sigmaY or 0
+    local borderType = t.borderType or cv.BORDER_DEFAULT
+
+    -- to be continued
+end
+```
