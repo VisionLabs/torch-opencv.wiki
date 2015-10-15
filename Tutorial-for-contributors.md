@@ -22,7 +22,7 @@ This will run `./cv/<module-name>.lua`. Every such file also requires `./cv.lua`
 
 ## Wrapping a function
 
-Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by looking into `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
+Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by inspecting `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
 
 It looks like there's `cv::GaussianBlur` function:
 
@@ -32,8 +32,7 @@ CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
                                int borderType = BORDER_DEFAULT);
 ```
 
-As can be seen from the signature and the docs, this filter is intended for using it in 3 ways:
-
+Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings. As can be seen from the signature and the docs, this filter is intended for application in 3 ways:
 
 * output to an empty cv::Mat:
 ```c++
