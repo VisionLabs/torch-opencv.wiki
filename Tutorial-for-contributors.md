@@ -64,7 +64,9 @@ function cv.GaussianBlur(t)
 end
 ```
 
-We want `cv.GaussianBlur` to accept a table of arguments, so the calls for those use cases should look like this:
+Note that this function belongs to `cv` table.
+
+We want `cv.GaussianBlur` to accept a table of arguments `t`, so the calls for those use cases should look like this:
 
 ```lua
 -- output to retval, as dst is not provided!
@@ -77,3 +79,8 @@ cv.GaussianBlur{src=image, dst=image_A, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
 -- or filter in-place
 cv.GaussianBlur{src=image, dst=image, ksize={width=7, height=7}, sigmaX=3.5, sigmaY=3.5}
 ```
+
+So let's convert `t`'s fields to local variables representing arguments, with regard to the original function signature:
+
+* If `var` argument is required, we write `assert(t.var)` to ensure it's present
+* If `var` is optional and has a default value, we write `t.var or <default-value>`
