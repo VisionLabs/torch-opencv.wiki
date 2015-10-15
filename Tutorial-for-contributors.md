@@ -34,21 +34,21 @@ CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
 
 Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings. As can be seen from the signature and the docs, this filter is intended for application in 3 ways:
 
-* output to an empty cv::Mat:
+1. output to an empty cv::Mat:
 ```c++
 cv::Mat image = imread('img.png');
 cv::Mat blurred;
 cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
 ```
 
-* output to a cv::Mat of the same size and type as src:
+2. output to a cv::Mat of the same size and type as src:
 ```c++
 cv::Mat image = imread('img.png');
 cv::Mat blurred = image.clone() * 0;
 cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
 ```
 
-* filter in-place:
+3. filter in-place:
 ```c++
 cv::Mat image = imread('img.png');
 cv::GaussianBlur(image, image, cv::Size(3, 3), 1.0, 1.0);
