@@ -60,23 +60,20 @@ We start off by defining a Lua function in `./cv/imgproc.lua`:
 
 ```lua
 function cv.GaussianBlur(t)
-    local src =        assert(t.src)
-    local dst =        t.dst
-    local ksize =      cv.Size(assert(t.ksize))
-    local sigmaX =     assert(t.sigmaX)
-    local sigmaY =     t.sigmaY or 0
-    local borderType = t.borderType or cv.BORDER_DEFAULT
-
-    assert(cv.tensorType(src) ~= cv.CV_8S and
-           cv.tensorType(src) ~= cv.CV_32S)
-    if dst then
-        assert(dst:type() == src:type() and src:isSameSizeAs(dst))
-    end
-
-    return cv.unwrap_tensors(
-        C.GaussianBlur(
-            cv.wrap_tensors(src), cv.wrap_tensors(dst), ksize, sigmaX, sigmaY, borderType))
+    -- function body
 end
 ```
 
-`cv.GaussianBlur` accepts 
+We want `cv.GaussianBlur` to accept a table of arguments, so the calls for those use cases should look like this:
+
+```lua
+-- output to retval, as dst is not provided!
+local image_B = cv.GaussianBlur{src=image, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
+
+-- output to another Tensor of same size & type
+local image_A = image * 0
+cv.GaussianBlur{src=image, dst=image_A, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
+
+-- or filter in-place
+cv.GaussianBlur{src=image, dst=image, ksize={width=7, height=7}, sigmaX=3.5, sigmaY=3.5}
+```
