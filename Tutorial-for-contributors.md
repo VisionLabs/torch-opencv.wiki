@@ -18,4 +18,42 @@ Once implemented, a `<module-name>` module can be used by calling
 require 'cv.<module-name>'
 ```
 
-This will run `./cv/<module-name>.lua`. Every such file also runs `./cv.lua` and `./cv/constants.lua` for us.
+This will run `./cv/<module-name>.lua`. Every such file also requires `./cv.lua` and `./cv/constants.lua` for us.
+
+## Wrapping a function tutorial
+
+Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by looking into `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
+
+It looks like there is cv::GaussianBlur function:
+
+```
+CV_EXPORTS_W void GaussianBlur( InputArray src, OutputArray dst, Size ksize,
+                                double sigmaX, double sigmaY = 0,
+                                int borderType = BORDER_DEFAULT );
+```
+
+As can be seen from the signature and the docs, this filter is intended for using it in 3 ways:
+
+
+* output to an empty cv::Mat:
+
+```
+cv::Mat image = imread('img.png');
+cv::Mat blurred;
+cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
+```
+
+* output to a cv::Mat of the same size and type as src:
+
+```
+cv::Mat image = imread('img.png');
+cv::Mat blurred = image.clone() * 0;
+cv::GaussianBlur(image, blurred, cv::Size(3, 3), 1.0, 1.0);
+```
+
+* filtering in-place:
+
+```
+cv::Mat image = imread('img.png');
+cv::GaussianBlur(image, image, cv::Size(3, 3), 1.0, 1.0);
+```
