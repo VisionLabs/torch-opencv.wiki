@@ -84,3 +84,15 @@ So let's convert `t`'s fields to local variables representing arguments, with re
 
 * If `var` argument is required, we write `assert(t.var)` to ensure it's present
 * If `var` is optional and has a default value, we write `t.var or <default-value>`
+
+```lua
+function cv.GaussianBlur(t)
+    local src =        assert(t.src)
+    local dst =        t.dst
+    local ksize =      cv.Size(assert(t.ksize))
+    local sigmaX =     assert(t.sigmaX)
+    local sigmaY =     t.sigmaY or 0
+    local borderType = t.borderType or cv.BORDER_DEFAULT
+end
+```
+
