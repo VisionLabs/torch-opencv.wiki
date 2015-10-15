@@ -146,5 +146,13 @@ function cv.GaussianBlur(t)
 end
 ```
 
-Now let's turn to our C function that will be called through FFI. The signature has to be as follows:
+Now let's turn to our C function that will be called through FFI. According to how we've prepared our args, the signature has to be as follows:
+
+```c++
+extern "C" struct TensorWrapper GaussianBlur(
+    struct TensorWrapper src, struct TensorWrapper dst,
+    struct SizeWrapper ksize, double sigmaX,
+    double sigmaY, int borderType
+);
+```
 
