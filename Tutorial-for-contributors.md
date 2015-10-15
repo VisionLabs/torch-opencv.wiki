@@ -20,7 +20,7 @@ require 'cv.<module-name>'
 
 This will run `./cv/<module-name>.lua`. Every such file also requires `./cv.lua` and `./cv/constants.lua` for us.
 
-## Wrapping a function tutorial
+## Wrapping a function
 
 Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by looking into `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
 
@@ -85,6 +85,8 @@ So let's convert `t`'s fields to local variables representing arguments, with re
 * If `var` argument is required, we write `assert(t.var)` to ensure it's present
 * If `var` is optional and has a default value, we write `t.var or <default-value>`
 
+**`./cv/imgproc.lua`**
+
 ```lua
 function cv.GaussianBlur(t)
     local src =        assert(t.src)
@@ -104,7 +106,7 @@ Some things to note here:
 * `dst` is **optional** because of the first use case
 * Almost all (more than 1000) OpenCV constants and enums like `cv.BORDER_DEFAULT` are defined in `./cv/constants.lua`
 
-And another thing: how to cope with that argument of type `cv::Size`? A great deal of OpenCV functions require argument(s) of some OpenCV class type, like `cv::Size`, `cv::Point`, `cv::TermCriteria`, `cv::RotatedRect` etc. We have to somehow create their instances in Lua, that's why for each such `class cv::<class-name>` we create a C wrapper `struct <class-name>Wrapper` in common code (`cv.lua` and `Common.hpp/cpp`). So let's wrap our `cv::Size`:
+And another thing: how to cope with that argument of type `cv::Size`? A great deal of OpenCV functions require argument(s) of some OpenCV class type, like `cv::Size`, `cv::Point`, `cv::TermCriteria`, `cv::RotatedRect` etc. We have to somehow create their instances in Lua, that's why for each such `class cv::<class-name>` we create a C wrapper `struct <class-name>Wrapper` in common code (`cv.lua` and `Common.[hpp|cpp]`). So let's wrap our `cv::Size`:
 
 **`./include/Common.hpp`**
 
@@ -133,6 +135,8 @@ Here, we exploit the intelligence of this `ffi.new` function: if you want to mak
 
 Cool. Now we can directly convert `t.ksize` to `struct SizeWrapper`:
 
+**`./cv/imgproc.lua`**
+
 ```lua
 function cv.GaussianBlur(t)
     local src =        assert(t.src)
@@ -142,11 +146,13 @@ function cv.GaussianBlur(t)
     local sigmaY =     t.sigmaY or 0
     local borderType = t.borderType or cv.BORDER_DEFAULT
 
-    -- a call to C function that invokes cv::GaussianBlur goes here
+    -- a call to a C function that invokes cv::GaussianBlur goes here
 end
 ```
 
 Now let's turn to our C function that will be called through FFI. According to how we've prepared our args, the signature has to be as follows:
+
+**`./include/imgproc.hpp`**
 
 ```c++
 extern "C" struct TensorWrapper GaussianBlur(
@@ -156,3 +162,75 @@ extern "C" struct TensorWrapper GaussianBlur(
 );
 ```
 
+Remember the 3 use cases of this filter? That's what we have to implement in **`./src/imgproc.cpp`**. The code should be self-explanatory:
+
+**`./src/imgproc.cpp`**
+
+```c++
+extern "C"
+struct TensorWrapper GaussianBlur(struct TensorWrapper src, struct TensorWrapper dst,
+                                  struct SizeWrapper ksize, double sigmaX,
+                                  double sigmaY, int borderType)
+{
+    // first, check if dst is provided
+    if (dst.isNull()) {
+        // [use case 1]: output to return value
+        cv::Mat retval;
+        cv::GaussianBlur(
+                src.toMat(), retval, ksize, sigmaX, sigmaY, borderType);
+        // create a NEW Tensor in C and pass it to Lua
+        return TensorWrapper(retval);
+    } else if (dst.tensorPtr == src.tensorPtr) {
+        // [use case 3]: filter in-place
+        cv::Mat source = src.toMat();
+        cv::GaussianBlur(
+                source, source, ksize, sigmaX, sigmaY, borderType);
+    } else {
+        // [use case 2]: try to output to a Tensor dst of same size & type as src
+        cv::GaussianBlur(
+                src.toMat(), dst.toMat(), ksize, sigmaX, sigmaY, borderType);
+    }
+    return dst;
+}
+```
+
+Note that:
+
+* `struct TensorWrapper` can't be converted to `cv::Mat` implicitly. Instead, you have to call `.toMat()`.
+* `ksize` is passed to `cv::GaussianBlur` directly as `SizeWrapper::operator cv::Size()` is defined. It would be also correct to write `cv::Size(ksize)`.
+* There's also a `TensorWrapper::operator cv::Mat`, so a `return retval` could be fine, but I construct `TensorWrapper` explicitly for code readability.
+* Some OpenCV functions provide a `cv::noArray()` default value for `InputArray`/`OutputArray` arguments. Unfortunately, this can't be constructed in Lua, so you should use `TO_MAR_OR_NOARRAY(tensor)` macro.
+
+Next, compile the libs:
+
+```shell
+mkdir build
+cd build
+cmake ..
+# or, optionally: `cmake .. -DOpenCV_DIR=<path-to-your-opencv-3.x.x>`
+```
+
+Our function now resides in `./lib/libimgproc.so` (for Linux and the like) so we can call it through FFI:
+
+**`./cv/imgproc.lua`**
+
+```lua
+function cv.GaussianBlur(t)
+    local src =        assert(t.src)
+    local dst =        t.dst
+    local ksize =      cv.Size(assert(t.ksize))
+    local sigmaX =     assert(t.sigmaX)
+    local sigmaY =     t.sigmaY or 0
+    local borderType = t.borderType or cv.BORDER_DEFAULT
+
+    return cv.unwrap_tensors(
+        C.GaussianBlur(
+            cv.wrap_tensors(src), cv.wrap_tensors(dst), ksize, sigmaX, sigmaY, borderType))
+end
+```
+
+**`cv.wrap_tensors(tensors)`** is a special function that takes one or more `Tensor`s (either in a table or not) and returns a `TensorWrapper` (or a `TensorArray`) over them. It should be applied to every `torch.Tensor` that is going to be passed to C++ via FFI.
+
+**`cv.unwrap_tensors(wrapper)`** converts a `TensorWrapper` or a `TensorArray` to a `torch.Tensor` (or to a list of them).
+
+That's it! See also `./demo/filtering.lua`.
