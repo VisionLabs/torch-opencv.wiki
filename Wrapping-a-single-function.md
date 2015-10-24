@@ -127,6 +127,44 @@ function cv.GaussianBlur(t)
 end
 ```
 
+You may notice that it's not very pleasant to call all the functions this way, as you'll have to either memorize all the argument names or to consult OpenCV docs right along:
+
+```lua
+cv.GaussianBlur{
+    src = image, 
+    dst = image, 
+    ksize = {7,7}, 
+    sigmaX = 1.5,
+    sigmaY = 1.5
+}
+
+cv.Canny{
+    image = image,
+    edges = edges,
+    threshold1 = 0,
+    threshold2 = 30,
+    apertureSize = 3
+}
+cv.demosaicing{_src=edges _dst=edges, code=2}
+cv.imshow{winname="an image", image=edges}
+cv.waitKey{delay=30}
+```
+
+That's why it may be a good idea to support positional arguments as well:
+
+```lua
+function cv.GaussianBlur(t)
+    local src =        assert(t[1] or t.src)
+    local dst =        t[2] or t.dst
+    local ksize =      cv.Size(assert(t[3] or t.ksize))
+    local sigmaX =     assert(t[4] or t.sigmaX)
+    local sigmaY =     t[5] or t.sigmaY or 0
+    local borderType = t[6] or t.borderType or cv.BORDER_DEFAULT
+
+    -- a call to a C function that invokes cv::GaussianBlur goes here
+end
+```
+
 Now let's turn to our C function that will be called through FFI. According to how we've prepared our args, the signature has to be as follows:
 
 **`./include/imgproc.hpp`**
@@ -173,10 +211,10 @@ struct TensorWrapper GaussianBlur(struct TensorWrapper src, struct TensorWrapper
 
 Note that:
 
-* `struct TensorWrapper` can't be converted to `cv::Mat` implicitly. Instead, you have to call `.toMat()`.
 * `ksize` is passed to `cv::GaussianBlur` directly as `SizeWrapper::operator cv::Size()` is defined. It would be also correct to write `cv::Size(ksize)`.
+* In contrast, `struct TensorWrapper` can't be converted to `cv::Mat` implicitly. Instead, you have to call `.toMat()`.
 * There's also a `TensorWrapper::operator cv::Mat`, so a `return retval` could be fine, but I construct `TensorWrapper` explicitly for code readability.
-* Some OpenCV functions provide a `cv::noArray()` default value for `InputArray`/`OutputArray` arguments. Unfortunately, this can't be constructed in Lua, so you should use `TO_MAR_OR_NOARRAY(tensor)` macro.
+* Some OpenCV functions provide a `cv::noArray()` default value for `InputArray`/`OutputArray` arguments. Unfortunately, this can't be constructed (in an elegant way) in Lua, so you should use `TO_MAR_OR_NOARRAY(tensor)` macro.
 
 Next, compile the libs:
 
@@ -194,12 +232,12 @@ Our function now resides in `./lib/libimgproc.so` (for Linux and the like) so we
 
 ```lua
 function cv.GaussianBlur(t)
-    local src =        assert(t.src)
-    local dst =        t.dst
-    local ksize =      cv.Size(assert(t.ksize))
-    local sigmaX =     assert(t.sigmaX)
-    local sigmaY =     t.sigmaY or 0
-    local borderType = t.borderType or cv.BORDER_DEFAULT
+    local src =        assert(t[1] or t.src)
+    local dst =        t[2] or t.dst
+    local ksize =      cv.Size(assert(t[3] or t.ksize))
+    local sigmaX =     assert(t[4] or t.sigmaX)
+    local sigmaY =     t[5] or t.sigmaY or 0
+    local borderType = t[6] or t.borderType or cv.BORDER_DEFAULT
 
     return cv.unwrap_tensors(
         C.GaussianBlur(
