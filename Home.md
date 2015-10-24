@@ -60,6 +60,7 @@ Check out the progress by watching the distance to the nearest milestone.
 
 Tutorials for contributors:
 
+* [Trying it out](Trying-it-out)
 * [Project structure](Project-structure)
 * [Wrapping a single function](Wrapping-a-single-function)
 * [Wrapping a class](example.com)
