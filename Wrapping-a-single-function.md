@@ -1,6 +1,6 @@
 ## Wrapping a function
 
-Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by inspecting `opencv2/imgproc.hpp`: it contains function signatures and their doc descriptions.
+Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by inspecting `opencv2/imgproc.hpp` as it contains function signatures and their doc descriptions.
 
 It looks like there's `cv::GaussianBlur` function:
 
