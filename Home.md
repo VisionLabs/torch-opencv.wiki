@@ -1,3 +1,60 @@
-Welcome to the torch-opencv wiki!
+## OpenCV bindings for Torch
 
-Here's a [Tutorial for contributors](https://github.com/VisionLabs/torch-opencv/wiki/Tutorial-for-contributors).
+**Goal:** A Complete set of OpenCV 3.0 bindings for Torch, with almost all toolboxes (including CUDA, excluding OpenCL).
+
+For example, like OpenCV's Python bindings, but using Torch Tensors instead of numpy.
+
+# High Priority Toolboxes 
+* imgproc
+* imgcodecs
+* videoio
+* video
+* ml
+* flann
+* photo
+* optflow
+* features2d
+* superres
+
+# cuda
+* cudaarithm
+* cudabgsegm
+* cudacodec
+* cudafeatures2d
+* cudafilters
+* cudaimgproc
+* cudaoptflow
+* cudastereo
+* cudawarping
+
+
+# Mid Priority Toolboxes
+* calib3d
+* tracking
+* xphoto
+* ximgproc
+* stitching
+
+# Low Priority Toolboxes
+* highgui
+* viz
+* shape
+* reg
+* rgbd
+* xfeatures2d
+
+# Not needed Toolboxes
+* objdetect
+* bioinspired
+* cvv
+* datasets
+* face
+* Binary descriptors for lines extracted from an image
+* text
+
+
+# Contribution
+[Contribution guidelines](example.com)
+Tutorials for contributors:
+* [Wrapping a single function](example.com)
+* [Wrapping a class](example.com)
