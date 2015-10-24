@@ -4,6 +4,8 @@
 
 For example, like OpenCV's Python bindings, but using Torch Tensors instead of numpy.
 
+Here's an [example of code](https://github.com/VisionLabs/torch-opencv/blob/master/demo/videocap.lua) (yes, you can already run it: see [Trying it out](Trying-it-out)).
+
 ### High Priority Toolboxes 
 * imgproc
 * imgcodecs
