@@ -1,6 +1,4 @@
-First, install [OpenCV 3.0](http://opencv.org/) and [Torch 7](http://torch.ch/)
-
-Then:
+First, install [OpenCV 3.0](http://opencv.org/) and [Torch 7](http://torch.ch/). Then:
 
 ```shell
 git clone git@github.com:VisionLabs/torch-opencv.git && cd torch-opencv
