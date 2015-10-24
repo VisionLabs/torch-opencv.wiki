@@ -10,7 +10,19 @@ CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
                                int borderType = BORDER_DEFAULT);
 ```
 
-Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings. As can be seen from the signature and the docs, this filter is intended for application in 3 ways:
+Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings. 
+
+We start off by defining a Lua function in `./cv/imgproc.lua`:
+
+```lua
+function cv.GaussianBlur(t)
+    -- function body
+end
+```
+
+Note that this function belongs to `cv` table.
+
+As can be seen from the signature and the docs, this filter is intended for application in 3 ways:
 
 **(1)** output to an empty cv::Mat:
 ```c++
@@ -32,23 +44,13 @@ cv::Mat image = imread('img.png');
 cv::GaussianBlur(image, image, cv::Size(3, 3), 1.0, 1.0);
 ```
 
-Let's make these use cases possible for our Torch users!
-We start off by defining a Lua function in `./cv/imgproc.lua`:
-
-```lua
-function cv.GaussianBlur(t)
-    -- function body
-end
-```
-
-Note that this function belongs to `cv` table.
+Let's make these use cases possible for Torch users!
 
 We want `cv.GaussianBlur` to accept a table of arguments `t`, so the calls for those use cases should look like this:
 
 ```lua
 -- output to retval, as dst is not provided!
 local image_B = cv.GaussianBlur{src=image, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
-
 -- output to another Tensor of same size & type
 local image_A = image * 0
 cv.GaussianBlur{src=image, dst=image_A, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
