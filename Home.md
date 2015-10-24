@@ -1,10 +1,10 @@
 # OpenCV bindings for Torch
 
-**Goal:** A Complete set of OpenCV 3.0 bindings for Torch, with almost all toolboxes (including CUDA, excluding OpenCL).
-
-For example, like OpenCV's Python bindings, but using Torch Tensors instead of numpy.
+**Goal:** A Complete set of OpenCV 3.0 bindings for Torch, with almost all toolboxes (including CUDA, excluding OpenCL). It's going to be like OpenCV's Python bindings, but using Torch Tensors instead of numpy.
 
 Here's an [example of code](https://github.com/VisionLabs/torch-opencv/blob/master/demo/videocap.lua) (yes, you can already run it: see [Trying it out](Trying-it-out)).
+
+Check out the progress by watching the distance to the nearest milestone.
 
 ### High Priority Toolboxes 
 * imgproc
