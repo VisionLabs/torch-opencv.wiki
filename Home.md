@@ -54,7 +54,7 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 
 
 ## Contribution
-[Contribution guidelines](example.com)
+[Contribution guidelines](Contribution-guidelines)
 
 Tutorials for contributors:
 
