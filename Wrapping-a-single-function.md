@@ -185,6 +185,7 @@ mkdir build
 cd build
 cmake ..
 # or, optionally: `cmake .. -DOpenCV_DIR=<path-to-your-opencv-3.x.x>`
+make
 ```
 
 Our function now resides in `./lib/libimgproc.so` (for Linux and the like) so we can call it through FFI:
