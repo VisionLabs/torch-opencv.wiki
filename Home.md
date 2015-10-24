@@ -56,11 +56,15 @@ Check out the progress by watching the distance to the nearest milestone.
 
 
 ## Contribution
-[Contribution guidelines](Contribution-guidelines)
 
-Tutorials for contributors:
+1. What we mostly need at the time being are **unit tests and smoke tests** for the work that is already done.
+2. See the issues list for the work to be tested.
+3. Let's work via pull requests.
+4. Please check the tutorials first, and consult with the existing code. For example, `imgproc` module has examples for almost every pattern that you might encounter.
+
+**Tutorials for contributors:**
 
 * [Trying it out](Trying-it-out)
 * [Project structure](Project-structure)
 * [Wrapping a single function](Wrapping-a-single-function)
-* [Wrapping a class](example.com)
+* [Wrapping a class](Wrapping-a-class)
