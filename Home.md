@@ -1,10 +1,10 @@
-## OpenCV bindings for Torch
+# OpenCV bindings for Torch
 
 **Goal:** A Complete set of OpenCV 3.0 bindings for Torch, with almost all toolboxes (including CUDA, excluding OpenCL).
 
 For example, like OpenCV's Python bindings, but using Torch Tensors instead of numpy.
 
-# High Priority Toolboxes 
+### High Priority Toolboxes 
 * imgproc
 * imgcodecs
 * videoio
@@ -16,7 +16,7 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 * features2d
 * superres
 
-# cuda
+### cuda
 * cudaarithm
 * cudabgsegm
 * cudacodec
@@ -28,14 +28,14 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 * cudawarping
 
 
-# Mid Priority Toolboxes
+### Mid Priority Toolboxes
 * calib3d
 * tracking
 * xphoto
 * ximgproc
 * stitching
 
-# Low Priority Toolboxes
+### Low Priority Toolboxes
 * highgui
 * viz
 * shape
@@ -43,7 +43,7 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 * rgbd
 * xfeatures2d
 
-# Not needed Toolboxes
+### Not needed Toolboxes
 * objdetect
 * bioinspired
 * cvv
@@ -53,7 +53,7 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 * text
 
 
-# Contribution
+## Contribution
 [Contribution guidelines](example.com)
 Tutorials for contributors:
 * [Wrapping a single function](example.com)
