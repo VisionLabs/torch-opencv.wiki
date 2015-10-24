@@ -58,5 +58,6 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 
 Tutorials for contributors:
 
-* [Wrapping a single function](example.com)
+* [Project structure](Project-structure)
+* [Wrapping a single function](Wrapping-a-single-function)
 * [Wrapping a class](example.com)
