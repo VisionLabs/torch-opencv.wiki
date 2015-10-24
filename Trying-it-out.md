@@ -6,7 +6,7 @@ Then:
 git clone git@github.com:VisionLabs/torch-opencv.git && cd torch-opencv
 mkdir build && cd build
 cmake ..
-# if CMake fails to find OpenCV or links to OpenCV 2.x, help him providing the dir:
+# if CMake fails to find OpenCV or links to OpenCV 2.x, help him by providing the dir:
 # cmake .. -DOpenCV_DIR="<path to OpenCVConfig.cmake, usually it's in your OpenCV build dir>"
 make
 ```
