@@ -55,6 +55,8 @@ For example, like OpenCV's Python bindings, but using Torch Tensors instead of n
 
 ## Contribution
 [Contribution guidelines](example.com)
+
 Tutorials for contributors:
+
 * [Wrapping a single function](example.com)
 * [Wrapping a class](example.com)
