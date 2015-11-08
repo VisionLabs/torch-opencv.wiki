@@ -232,7 +232,7 @@ do
         }
         local src, dst = cv.argcheck(t, argRules)
     
-        return C.Tonemap_process(self.ptr, cv.wrap_tensor(src), cv.wrap_tensor(dst));
+        C.Tonemap_process(self.ptr, cv.wrap_tensor(src), cv.wrap_tensor(dst));
     end
 
     function Tonemap:getGamma()
