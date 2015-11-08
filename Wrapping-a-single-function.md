@@ -8,7 +8,7 @@ CV_EXPORTS_W void GaussianBlur(InputArray src, OutputArray dst, Size ksize,
                                int borderType = BORDER_DEFAULT);
 ```
 
-Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings. 
+Note the `CV_EXPORTS` macro -- from it, we infer the need to export this function into foreign language bindings.
 
 We start off by defining a Lua function in `./cv/imgproc.lua`:
 
@@ -49,6 +49,7 @@ We want `cv.GaussianBlur` to accept a table of arguments `t`, so the calls for t
 ```lua
 -- output to retval, as dst is not provided!
 local image_B = cv.GaussianBlur{src=image, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
+
 -- output to another Tensor of same size & type
 local image_A = image * 0
 cv.GaussianBlur{src=image, dst=image_A, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
@@ -57,21 +58,21 @@ cv.GaussianBlur{src=image, dst=image_A, ksize={7, 7}, sigmaX=3.5, sigmaY=3.5}
 cv.GaussianBlur{src=image, dst=image, ksize={width=7, height=7}, sigmaX=3.5, sigmaY=3.5}
 ```
 
-So let's convert `t`'s fields to local variables representing arguments, with regard to the original function signature:
-
-* If `var` argument is required, we write `assert(t.var)` to ensure it's present
-* If `var` is optional and has a default value, we write `t.var or <default-value>`
+So let's convert `t`'s fields to local variables representing arguments, with regard to the original function signature. For this, we have `cv.argcheck` function:
 
 **`./cv/imgproc.lua`**
 
 ```lua
 function cv.GaussianBlur(t)
-    local src =        assert(t.src)
-    local dst =        t.dst
-    local ksize =      assert(t.ksize) -- how to convert this?
-    local sigmaX =     assert(t.sigmaX)
-    local sigmaY =     t.sigmaY or 0
-    local borderType = t.borderType or cv.BORDER_DEFAULT
+    local argRules = {
+        {"src", required = true},
+        {"dst", default = nil},
+        {"ksize", required = true}, -- problem! how to convert this?
+        {"sigmaX", required = true},
+        {"sigmaY", default = 0},
+        {"borderType", default = cv.BORDER_DEFAULT}
+    }
+    local src, dst, ksize, sigmaX, sigmaY, borderType = cv.argcheck(t, argRules)
 
     -- to be continued
 end
@@ -79,6 +80,7 @@ end
 
 Some things to note here:
 
+* Every `argRules` item either has `default = <...>` or `required = true`
 * `src` and `dst` are assumed to be `torch.Tensor`s
 * `dst` is **optional** because of the first use case
 * Almost all (more than 1000) OpenCV constants and enums like `cv.BORDER_DEFAULT` are defined in `./cv/constants.lua`
@@ -110,56 +112,21 @@ Here, we exploit the intelligence of this `ffi.new` function: if you want to mak
 * `{150, 280}`
 * `{width=150, height=280}`
 
-Cool. Now we can directly convert `t.ksize` to `struct SizeWrapper`:
+Cool. Now we can directly convert `t.ksize` to `struct SizeWrapper`. `operator = func` in `argRules` tells `cv.argcheck` to apply `func` to the incoming argument:
 
 **`./cv/imgproc.lua`**
 
 ```lua
 function cv.GaussianBlur(t)
-    local src =        assert(t.src)
-    local dst =        t.dst
-    local ksize =      cv.Size(assert(t.ksize))
-    local sigmaX =     assert(t.sigmaX)
-    local sigmaY =     t.sigmaY or 0
-    local borderType = t.borderType or cv.BORDER_DEFAULT
-
-    -- a call to a C function that invokes cv::GaussianBlur goes here
-end
-```
-
-You may notice that it's not very pleasant to call all the functions this way, as you'll have to either memorize all the argument names or to consult OpenCV docs right along:
-
-```lua
-cv.GaussianBlur{
-    src = image, 
-    dst = image, 
-    ksize = {7,7}, 
-    sigmaX = 1.5,
-    sigmaY = 1.5
-}
-
-cv.Canny{
-    image = image,
-    edges = edges,
-    threshold1 = 0,
-    threshold2 = 30,
-    apertureSize = 3
-}
-cv.demosaicing{_src=edges _dst=edges, code=2}
-cv.imshow{winname="an image", image=edges}
-cv.waitKey{delay=30}
-```
-
-That's why it may be a good idea to support positional arguments as well:
-
-```lua
-function cv.GaussianBlur(t)
-    local src =        assert(t[1] or t.src)
-    local dst =        t[2] or t.dst
-    local ksize =      cv.Size(assert(t[3] or t.ksize))
-    local sigmaX =     assert(t[4] or t.sigmaX)
-    local sigmaY =     t[5] or t.sigmaY or 0
-    local borderType = t[6] or t.borderType or cv.BORDER_DEFAULT
+    local argRules = {
+        {"src", required = true},
+        {"dst", default = nil},
+        {"ksize", required = true, operator = cv.Size},
+        {"sigmaX", required = true},
+        {"sigmaY", default = 0},
+        {"borderType", default = cv.BORDER_DEFAULT}
+    }
+    local src, dst, ksize, sigmaX, sigmaY, borderType = cv.argcheck(t, argRules)
 
     -- a call to a C function that invokes cv::GaussianBlur goes here
 end
@@ -232,12 +199,15 @@ Our function now resides in `./lib/libimgproc.so` (for Linux and the like) so we
 
 ```lua
 function cv.GaussianBlur(t)
-    local src =        assert(t[1] or t.src)
-    local dst =        t[2] or t.dst
-    local ksize =      cv.Size(assert(t[3] or t.ksize))
-    local sigmaX =     assert(t[4] or t.sigmaX)
-    local sigmaY =     t[5] or t.sigmaY or 0
-    local borderType = t[6] or t.borderType or cv.BORDER_DEFAULT
+    local argRules = {
+        {"src", required = true},
+        {"dst", default = nil},
+        {"ksize", required = true, operator = cv.Size},
+        {"sigmaX", required = true},
+        {"sigmaY", default = 0},
+        {"borderType", default = cv.BORDER_DEFAULT}
+    }
+    local src, dst, ksize, sigmaX, sigmaY, borderType = cv.argcheck(t, argRules)
 
     return cv.unwrap_tensors(
         C.GaussianBlur(
