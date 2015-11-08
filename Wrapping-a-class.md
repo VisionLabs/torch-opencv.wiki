@@ -157,7 +157,7 @@ struct TonemapPtr Tonemap_ctor()
 }
 ```
 
-Even worse, just as `boost::shared_ptr`, `cv::Ptr` doesn't allow to incref itself manually. That's why we exploit yet another hack to access `cv::Ptr`'s private fields:
+Even worse, just as `boost::shared_ptr`, `cv::Ptr` doesn't allow to manually detach itself. That's why we exploit yet another hack to access `cv::Ptr`'s private fields:
 
 ```c++
 // This is simply cv::Ptr with all fields made public
