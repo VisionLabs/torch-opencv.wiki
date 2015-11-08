@@ -126,7 +126,26 @@ do
 end
 ```
 
-Let's return to `cv::Tonemap`. Now it should be obvious how to bind this class, basing on `Algorithm`. But you may notice that the only way to create Tonemap is calling `createTonemap()`, which returns a shared pointer (`cv::Ptr<cv::Tonemap>`). That's why this will result in early destruction of our just created object:
+Let's return to `cv::Tonemap`. Now it should be obvious how to bind this class, basing on `Algorithm`.
+
+```c++
+struct TonemapPtr {
+    void *ptr;
+
+    inline cv::Tonemap * operator->() { return static_cast<cv::Tonemap *>(ptr); }
+    inline TonemapPtr(cv::Tonemap *ptr) { this->ptr = ptr; }
+};
+
+extern "C" struct TonemapPtr Tonemap_ctor();
+
+extern "C" struct TensorWrapper Tonemap_process(struct TonemapPtr ptr, struct TensorArray src, struct TensorWrapper dst);
+
+extern "C" float Tonemap_getGamma(struct TonemapPtr ptr);
+
+extern "C" void Tonemap_setGamma(struct TonemapPtr ptr, float gamma);
+```
+
+But you may notice that the only way to create Tonemap is calling `createTonemap()`, which returns a shared pointer (`cv::Ptr<cv::Tonemap>`). That's why this will result in early destruction of our just created object:
 
 ```c++
 extern "C"
@@ -161,7 +180,7 @@ T *rescueObjectFromPtr(cv::Ptr<T> ptr) {
 
 Having this, problem is solved by
 
-**./cv/photo.lua**
+**./src/photo.cpp**
 
 ```c++
 extern "C" struct TonemapPtr Tonemap_ctor()
