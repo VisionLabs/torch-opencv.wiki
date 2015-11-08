@@ -80,7 +80,7 @@ const char *Algorithm_getDefaultName(AlgorithmPtr ptr);
 ```
 
 Note that every such function (except constructor) takes `PtrWrapper` first.
-`AlgorithmPtr` is simply `PtrWrapper` that is "redefined" for a specific class for convenience (note the operators for implicit conversion). This is a hack: while in FFI cdefs we declare functions taking PtrWrapper, in C we operate `<class-name>Ptr`. There should be no errors as these structs are identical.
+`AlgorithmPtr` is simply `PtrWrapper` that is "redefined" for a specific class for convenience (note the operators for implicit conversion). This is a "hack": while in FFI cdefs we declare functions taking PtrWrapper, in C we operate `<class-name>Ptr`. There should be no errors as these structs are identical.
 
 Here are the implementations of a ctor, a dtor and one member function (the remaining are similar to implement):
 
@@ -158,6 +158,8 @@ struct TonemapPtr Tonemap_ctor()
 ```
 
 Even worse, just as `boost::shared_ptr`, `cv::Ptr` doesn't allow to manually detach itself. That's why we exploit yet another hack to access `cv::Ptr`'s private fields:
+
+**./include/Classes.hpp**
 
 ```c++
 // This is simply cv::Ptr with all fields made public
