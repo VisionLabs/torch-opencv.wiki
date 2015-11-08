@@ -126,7 +126,7 @@ do
 end
 ```
 
-Let's return to `cv::Tonemap`. Now it should be obvious how to bind this class, basing on `Algorithm`.
+Let's return to `cv::Tonemap`. Now it should be obvious how to bind this class, basing on `Algorithm`. Don't forget to pass `self.ptr`!
 
 ```c++
 struct TonemapPtr {
@@ -250,4 +250,4 @@ do
 end
 ```
 
-Don't forget to pass `self.ptr`!
+Done! Check out `./demo/LineSegmentDetector.lua` for class usage example.
