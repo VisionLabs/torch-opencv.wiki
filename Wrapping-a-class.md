@@ -241,7 +241,7 @@ do
     
     function Tonemap:setGamma(t)
         local argRules = {
-            {"gamma"}
+            {"gamma", required = true}
         }
         local gamma = cv.argcheck(t, argRules)
 
