@@ -204,7 +204,7 @@ Other (minor) differences are:
 --- ***************** Classes *****************
 require 'cv.Classes'
 
-local Classes = ffi.load(libPath('Classes'))
+local Classes = ffi.load(cv.libPath('Classes'))
 
 ffi.cdef[[
 struct PtrWrapper Tonemap_ctor();
