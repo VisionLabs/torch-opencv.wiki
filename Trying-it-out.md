@@ -12,6 +12,7 @@ make
 Now you can run demos from project root, for example,
 
 ```shell
-th demo/filtering.lua <path-to-image>
+th demo/SVM.lua
 th demo/videocap.lua
+th demo/filtering.lua <path-to-image>
 ```
