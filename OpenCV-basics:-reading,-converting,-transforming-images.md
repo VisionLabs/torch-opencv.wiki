@@ -150,4 +150,5 @@ print(dst:size())
 ```
 
 **Affine Transformed Image**
+
 ![Transformed image](https://cloud.githubusercontent.com/assets/9570420/11393596/a1aeca4e-9371-11e5-9a8f-f5296cf37ef5.jpg)
