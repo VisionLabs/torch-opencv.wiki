@@ -65,7 +65,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 **Tutorials for users:**
 
 * [Trying it out](Trying-it-out)
-* [OpenCV basics: reading, converting, transforming images](OpenCV-basics:-reading,-converting,-transforming-images)
+* [OpenCV basics reading, converting, transforming images](OpenCV-basics:-reading,-converting,-transforming-images)
 
 **Tutorials for contributors:**
 
