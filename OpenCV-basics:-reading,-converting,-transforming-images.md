@@ -1,5 +1,3 @@
-#Tutorial
-
 This section showcases code snippets to use basic image based [OpenCV](http://opencv.org/) functionalities. Using the famous Lena image for this purpose.
 
 ###Requiring torch-opencv
