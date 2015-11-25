@@ -63,7 +63,7 @@ OpenCV provides optimized color conversion functions. Following are couple of ex
 Convert BGR to YUV
 ```lua
 dst = src:clone()
-cv.cvtColor{src=src, dst=dst, code=cv.COLOR_BGR2YUV}
+cv.cvtColor{src, dst, cv.COLOR_BGR2YUV}
 print(dst:size())
 
  512
@@ -74,7 +74,7 @@ print(dst:size())
 
 Convert to grayscale
 ```lua
-dst = cv.cvtColor{src=src, code=cv.COLOR_BGR2GRAY}
+dst = cv.cvtColor{src, cv.COLOR_BGR2GRAY}
 print(dst:size())
 
  512
@@ -85,7 +85,7 @@ print(dst:size())
 ###Image Resize
 Here is an exmaple to resize an image to fixed size.
 ```lua
-dst = cv.resize{src=src, dsize={1024, 1024}, interpolation=cv.INTER_CUBIC}
+dst = cv.resize{src, {1024, 1024}, cv.INTER_CUBIC}
 print(dst:size())
 
  1024
@@ -98,7 +98,7 @@ We can also resize an image using scaling factot. You can use different scaling 
 ```lua
 scaleX = 0.25
 scaleY = 0.35
-dst = cv.resize{src=src, fx=scaleX, fy=scaleY, interpolation=cv.INTER_AREA}
+dst = cv.resize{src, scaleX, scaleY, cv.INTER_AREA}
 print(dst:size())
 
  179
@@ -128,7 +128,7 @@ angle = 45 -- in degrees
 scale = 0.5
 
 -- get rotation matrix
-M = cv.getRotationMatrix2D{center=center, angle=angle, scale=scale}
+M = cv.getRotationMatrix2D{center, angle, scale}
 print(M:size())
  2
  3
@@ -140,7 +140,7 @@ Transformation matrix M provided by OpenCV has only rotation and scaling. You ca
 2) Transforming Image (Affine Warp) using Rotation Matrix.
 ```lua
 dsize = cv.Size{width, height} -- if not provided or zero then uses source image's size
-dst = cv.warpAffine{src=src, M=M, dsize=dsize, flags=cv.INTER_LINEAR}
+dst = cv.warpAffine{src, M, dsize, cv.INTER_LINEAR}
 print(dst:size())
 
  512
