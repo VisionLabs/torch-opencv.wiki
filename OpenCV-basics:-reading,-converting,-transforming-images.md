@@ -112,7 +112,7 @@ Affine transformation is one of the most widely used image processing function. 
 
 **Source Image**
 
-![Lena](demo/lena.jpg)
+![lena](https://cloud.githubusercontent.com/assets/9570420/11393594/a0645186-9371-11e5-8614-42f99c52f6f4.jpg)
 
 Affine transformation is a two step process.
 
@@ -150,5 +150,4 @@ print(dst:size())
 ```
 
 **Affine Transformed Image**
-
-![Transformed image](demo/lenaTrans.jpg)
+![Transformed image](https://cloud.githubusercontent.com/assets/9570420/11393596/a1aeca4e-9371-11e5-9a8f-f5296cf37ef5.jpg)
