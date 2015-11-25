@@ -9,8 +9,10 @@ local cv = require 'cv'
 require 'cv.imgcodecs' -- reading/writing images
 require 'cv.imgproc' -- image processing
 require 'cv.highgui' -- GUI
-require 'cv.ml' -- Machine Learning
-require 'cv.videoio' -- Video
+require 'cv.videoio' -- Video input/output
+-- cv.ml returns a separate 'ml' table, while other submodules just update 'cv' table
+cv.ml = require 'cv.ml' -- Machine Learning
+...
 ```
 
 ###Reading/Writing Image
