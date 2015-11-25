@@ -62,9 +62,13 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 3. Let's work via pull requests.
 4. Please check the tutorials first, and consult with the existing code. For example, `imgproc` module has examples for almost every pattern that you might encounter.
 
-**Tutorials for contributors:**
+**Tutorials for users:**
 
 * [Trying it out](Trying-it-out)
+* [OpenCV basics: reading, converting, transforming images](OpenCV-basics:-reading,-converting,-transforming-images)
+
+**Tutorials for contributors:**
+
 * [Project structure](Project-structure)
 * [Wrapping a single function](Wrapping-a-single-function)
 * [Wrapping a class](Wrapping-a-class)
