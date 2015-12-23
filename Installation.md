@@ -1,11 +1,11 @@
 First, install [OpenCV 3](http://opencv.org/) and [Torch 7](http://torch.ch/). Then:
 ```shell
-luarocks install --server=http://luarocks.org/dev cv
+luarocks install cv
 ```
 
 If CMake fails to find OpenCV 3, help him by providing the dir:
 ```shell
-OpenCV_DIR="<path to OpenCV 3 build>" luarocks install --server=http://luarocks.org/dev cv
+OpenCV_DIR="<path to OpenCV 3 build>" luarocks install cv
 ```
 
 Now try running demos from project root, for example,
