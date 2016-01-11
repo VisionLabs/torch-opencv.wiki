@@ -9,7 +9,7 @@ Here's an [example of code](https://github.com/VisionLabs/torch-opencv/blob/mast
 Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/issues?utf8=%E2%9C%93&q=label%3A%22module+task+lists%22+).
 
 ### High Priority Toolboxes 
-[ ] ~~imgproc~~
+* ~~imgproc~~
 * ~~imgcodecs~~
 * ~~videoio~~
 * ~~video~~
