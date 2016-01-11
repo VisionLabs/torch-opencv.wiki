@@ -181,7 +181,7 @@ Note that:
 * `ksize` is passed to `cv::GaussianBlur` directly as `SizeWrapper::operator cv::Size()` is defined. It would be also correct to write `cv::Size(ksize)`.
 * In contrast, `struct TensorWrapper` can't be converted to `cv::Mat` implicitly. Instead, you have to call `.toMat()`.
 * There's also a `TensorWrapper::operator cv::Mat`, so a `return retval` could be fine, but I construct `TensorWrapper` explicitly for code readability.
-* Some OpenCV functions provide a `cv::noArray()` default value for `InputArray`/`OutputArray` arguments. Unfortunately, this can't be constructed (in an elegant way) in Lua, so you should use `TO_MAR_OR_NOARRAY(tensor)` macro.
+* Some OpenCV functions provide a `cv::noArray()` default value for `InputArray`/`OutputArray` arguments. Unfortunately, this can't be constructed (in an elegant way) in Lua, so you should use `TO_MAT_OR_NOARRAY(tensor)` macro.
 
 Next, compile the libs:
 
@@ -211,7 +211,7 @@ function cv.GaussianBlur(t)
 
     return cv.unwrap_tensors(
         C.GaussianBlur(
-            cv.wrap_tensors(src), cv.wrap_tensors(dst), ksize, sigmaX, sigmaY, borderType))
+            cv.wrap_tensor(src), cv.wrap_tensor(dst), ksize, sigmaX, sigmaY, borderType))
 end
 ```
 
