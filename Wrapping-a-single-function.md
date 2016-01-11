@@ -215,8 +215,10 @@ function cv.GaussianBlur(t)
 end
 ```
 
-**`cv.wrap_tensors(tensors)`** is a special function that takes one or more `Tensor`s (either in a table or not) and returns a `TensorWrapper` (or a `TensorArray`) over them. It should be applied to every `torch.Tensor` that is going to be passed to C++ via FFI.
+**`cv.wrap_tensor(tensor)`** is a special function that takes one `Tensor`  and returns a `TensorWrapper` over it. It should be applied to every `torch.Tensor` that is going to be passed to C++ via FFI.
 
-**`cv.unwrap_tensors(wrapper)`** converts a `TensorWrapper` or a `TensorArray` to a `torch.Tensor` (or to a list of them).
+**`cv.wrap_tensors(tensors)`** is a similar one, but it takes multiple `Tensor`s (either in a table or not) and returns a `TensorArray` containing them.
 
-That's it! See also `./demo/filtering.lua`.
+**`cv.unwrap_tensors(wrapper, toTable)`** converts a `TensorWrapper` to a `torch.Tensor`. If a `TensorArray` is passed, then all the tensors are returned *unpacked*; if you need these tensors in a table, call .`cv.unwrap_tensors(wrapper, true)`.
+
+That's it! See the usage of `cv.GaussianBlur` in `./demo/filtering.lua`.
