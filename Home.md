@@ -10,18 +10,18 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 
 ### High Priority Toolboxes 
 * ~~imgproc~~
-* imgcodecs
-* videoio
-* video
-* ml
-* flann
-* photo
-* optflow
-* features2d
-* superres
+* ~~imgcodecs~~
+* ~~videoio~~
+* ~~video~~
+* ~~ml~~
+* ~~flann~~
+* ~~photo~~
+* ~~optflow~~
+* ~~features2d~~
+* ~~superres~~
 
 ### cuda
-* cudaarithm
+* ~~cudaarithm~~
 * cudabgsegm
 * cudacodec
 * cudafeatures2d
@@ -40,7 +40,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * stitching
 
 ### Low Priority Toolboxes
-* highgui
+* ~~highgui~~
 * viz
 * shape
 * reg
@@ -48,7 +48,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * xfeatures2d
 
 ### Not needed Toolboxes
-* objdetect
+* ~~objdetect~~
 * bioinspired
 * cvv
 * datasets
