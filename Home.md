@@ -62,7 +62,7 @@ Generally, you should refer to OpenCV documentation. Most functions' signatures 
 
 * [Installation](Installation)
 * [OpenCV basics: reading, converting, transforming images](https://github.com/VisionLabs/torch-opencv/wiki/OpenCV-basics:-reading,-converting,-transforming-images)
-* <...> Coming soon...
+* <...> Coming soon...contribution is welcome!
 
 ## Contribution
 
