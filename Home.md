@@ -54,6 +54,15 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * Binary descriptors for lines extracted from an image
 * text
 
+## Documentation
+
+Generally, you should refer to OpenCV documentation. Most functions' signatures match their C++ originals, but some of them, for example, exclude `OutputArray`s, so please check functions' definitions in `cv/<module-name>/init.lua`. In Python, `help(cv2.someFunction)` is provided; we're working on the same feature.
+
+**Tutorials for users:**
+
+* [Installation](Installation)
+* [OpenCV basics: reading, converting, transforming images](https://github.com/VisionLabs/torch-opencv/wiki/OpenCV-basics:-reading,-converting,-transforming-images)
+* <...> Coming soon...
 
 ## Contribution
 
@@ -61,11 +70,6 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 2. See the issues list for the work to be tested.
 3. Let's work via pull requests.
 4. Please check the tutorials first, and consult with the existing code. For example, `imgproc` module has examples for almost every pattern that you might encounter.
-
-**Tutorials for users:**
-
-* [Installation](Installation)
-* [OpenCV basics: reading, converting, transforming images](https://github.com/VisionLabs/torch-opencv/wiki/OpenCV-basics:-reading,-converting,-transforming-images)
 
 **Tutorials for contributors:**
 
