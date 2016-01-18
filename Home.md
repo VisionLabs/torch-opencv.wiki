@@ -23,7 +23,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * cudabgsegm
 * ~~cudacodec~~
 * cudafeatures2d
-* cudafilters
+* ~~cudafilters~~
 * cudaimgproc
 * cudaoptflow
 * cudastereo
