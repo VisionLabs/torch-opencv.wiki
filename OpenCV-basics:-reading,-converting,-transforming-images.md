@@ -9,7 +9,7 @@ require 'cv.imgproc' -- image processing
 require 'cv.highgui' -- GUI
 require 'cv.videoio' -- Video input/output
 
--- cv.ml returns a separate table,
+-- cv.ml and cv.flann return a separate table,
 -- while other submodules just update 'cv' table
 cv.ml = require 'cv.ml' -- Machine Learning
 ...
