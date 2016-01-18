@@ -20,12 +20,12 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 
 ### cuda
 * ~~cudaarithm~~
-* cudabgsegm
+* ~~cudabgsegm~~
 * ~~cudacodec~~
 * cudafeatures2d
 * ~~cudafilters~~
 * cudaimgproc
-* cudaoptflow
+* ~~cudaoptflow~~
 * cudastereo
 * ~~cudawarping~~
 
