@@ -1,4 +1,4 @@
-**This page is outdated! Consult with the code im `master`.**
+**This page is outdated! Consult with the code in `master`.**
 
 Say we're implementing `imgproc` module bindings for Torch. So let's see what we have in it by inspecting `opencv2/imgproc.hpp` as it contains function signatures and their doc descriptions.
 
