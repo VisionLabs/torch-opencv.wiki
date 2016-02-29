@@ -22,16 +22,16 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * ~~cudaarithm~~
 * ~~cudabgsegm~~
 * ~~cudacodec~~
-* cudafeatures2d
+* ~~cudafeatures2d~~
 * ~~cudafilters~~
-* cudaimgproc
+* ~~cudaimgproc~~
 * ~~cudaoptflow~~
-* cudastereo
+* ~~cudastereo~~
 * ~~cudawarping~~
 
 
 ### Mid Priority Toolboxes
-* calib3d
+* ~~calib3d~~
 * tracking
 * xphoto
 * ximgproc
