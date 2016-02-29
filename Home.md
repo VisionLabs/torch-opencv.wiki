@@ -28,6 +28,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * ~~cudaoptflow~~
 * ~~cudastereo~~
 * ~~cudawarping~~
+* ~~cudaobjdetect~~
 
 ### Mid Priority Toolboxes
 * ~~calib3d~~
