@@ -56,7 +56,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 
 ## Documentation
 
-Generally, you should refer to OpenCV documentation. Most functions' signatures match their C++ originals, but some of them, for example, exclude `OutputArray`s, so please check functions' definitions in `cv/<module-name>/init.lua`. In Python, `help(cv2.someFunction)` is provided; we're working on the same feature.
+Generally, you should refer to OpenCV documentation. Most functions' signatures match their C++ originals, but some of them, for example, exclude `OutputArray`s, so please check functions' definitions in `cv/<module-name>/init.lua`. In Python, `help(cv2.someFunction)` is provided; we're working on the same feature for TREPL: `? cv.someFunction`.
 
 **Tutorials for users:**
 
