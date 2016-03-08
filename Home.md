@@ -35,7 +35,7 @@ Check out the progress in [issues](https://github.com/VisionLabs/torch-opencv/is
 * tracking
 * xphoto
 * ximgproc
-* stitching
+* ~~stitching~~
 
 ### Low Priority Toolboxes
 * ~~highgui~~
