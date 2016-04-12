@@ -85,7 +85,7 @@ print(dst:size())
 ###Image Resize
 Here is an exmaple to resize an image to fixed size.
 ```lua
-dst = cv.resize{src, {1024, 1024}, cv.INTER_CUBIC}
+dst = cv.resize{src, {1024, 1024}, interpolation=cv.INTER_CUBIC}
 print(dst:size())
 
  1024
@@ -98,7 +98,7 @@ We can also resize an image using scaling factot. You can use different scaling 
 ```lua
 scaleX = 0.25
 scaleY = 0.35
-dst = cv.resize{src, scaleX, scaleY, cv.INTER_AREA}
+dst = cv.resize{src, fx=scaleX, fy=scaleY, interpolation=cv.INTER_AREA}
 print(dst:size())
 
  179
@@ -140,7 +140,7 @@ Transformation matrix M provided by OpenCV has only rotation and scaling. You ca
 2) Transforming Image (Affine Warp) using Rotation Matrix.
 ```lua
 dsize = cv.Size{width, height} -- if not provided or zero then uses source image's size
-dst = cv.warpAffine{src, M, dsize, cv.INTER_LINEAR}
+dst = cv.warpAffine{src, M, dsize, flags=cv.INTER_LINEAR}
 print(dst:size())
 
  512
