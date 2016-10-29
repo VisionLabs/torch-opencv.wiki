@@ -8,7 +8,7 @@ If CMake fails to find OpenCV 3.1, help it by providing the dir:
 OpenCV_DIR="<path to OpenCV 3.1 build>" luarocks install cv
 ```
 
-Sometimes you may wish to not have bindings for some modules. For example, when you use a development (trunk) version of OpenCV, which [may not be compatible with OpenCV 3.1](https://github.com/VisionLabs/torch-opencv/issues/159#issuecomment-257106255). In that case, provide a semicolon-separated list of those via `DONT_WRAP` environment variable, e.g.
+Sometimes you may wish to not have bindings for some modules -- for example, when you use a development (trunk) version of OpenCV, which [may not be compatible with OpenCV 3.1](https://github.com/VisionLabs/torch-opencv/issues/159#issuecomment-257106255). In that case, provide a semicolon-separated list of those via `DONT_WRAP` environment variable, e.g.
 ```shell
 DONT_WRAP="xphoto;superres" luarocks install cv
 ```
