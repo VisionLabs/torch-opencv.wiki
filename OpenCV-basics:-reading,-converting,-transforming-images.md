@@ -1,6 +1,6 @@
 This section showcases code snippets to use basic image based [OpenCV](http://opencv.org/) functionalities. Using the famous Lena image for this purpose.
 
-###Requiring torch-opencv
+### Requiring torch-opencv
 OpenCV provides range of functionalities. You can require them as required.
 ```lua
 local cv = require 'cv'
@@ -15,7 +15,7 @@ cv.ml = require 'cv.ml' -- Machine Learning
 ...
 ```
 
-###Reading/Writing Image
+### Reading/Writing Image
 OpenCV reads image in row major format and shape is (height, width, channels) unless the image is loaded as grayscale or it is grayscale and loaded with ```cv.IMREAD_UNCHANGED``` flag, in that case the shape is (height, width). Functions ```cv.imread``` and ```cv.imwrite``` reverses the channel order. If the image is in RGB on disk then after reading it becomes BGR (in memory) and vice-versa for image writing.
 
 To load image as it is on disk use ```cv.IMREAD_UNCHANGED``` flag.
@@ -57,7 +57,7 @@ cv.imwrite{imagePath, src}
 ```
 Third argument to the function can compression specific parameter. E.g if compression is *JPEG* then the parameter is *JPEG* compression quality. If not provided then default values are used.
 
-###Color Conversion
+### Color Conversion
 OpenCV provides optimized color conversion functions. Following are couple of examples.
 
 Convert BGR to YUV
@@ -82,7 +82,7 @@ print(dst:size())
 [torch.LongStorage of size 2]
 ```
 
-###Image Resize
+### Image Resize
 Here is an exmaple to resize an image to fixed size.
 ```lua
 dst = cv.resize{src, {1024, 1024}, interpolation=cv.INTER_CUBIC}
@@ -107,7 +107,7 @@ print(dst:size())
 [torch.LongStorage of size 3]
 ```
 
-###Affine transformation
+### Affine transformation
 Affine transformation is one of the most widely used image processing function. We will go through this functionality using following image as an example.
 
 **Source Image**
