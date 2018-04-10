@@ -13,7 +13,7 @@ Sometimes you may wish to not have bindings for some modules -- for example, whe
 DONT_WRAP="xphoto;superres" luarocks install cv
 ```
 
-Another important environment variable is `WITH_CUDA` that allows you to explicitly disable bindings for CUDA packages:
+Another important environment variable is `WITH_CUDA` that allows you to explicitly disable bindings for CUDA packages. Example:
 ```shell
 OpenCV_DIR="/home/sir/opencv-3.1.0/install" WITH_CUDA=OFF luarocks install cv
 ```
